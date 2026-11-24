@@ -1,428 +1,62 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
-    <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <meta name="description" content="헤트라스 망고씨드버터 핸드크림 상세페이지의 표지, 리서치, 무드보드, 와이어프레임과 디자인.">
-        <title>상세페이지 분석</title>
-        <link rel="stylesheet" href="./css/default.css">
-        <style>
-:root {
-    color-scheme: light;
-    --ink: #2d2924;
-    --muted: #655e54;
-    --paper: #fffcf7;
-    --line: #d9d1c5;
-    --active: #ebe3d7;
-}
-
-body {
-    font-family: system-ui, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-    color: var(--ink);
-    background: var(--paper);
-}
-
-a {
-    color: inherit;
-}
-
-.skip-link {
-    position: absolute;
-    inset: 0 auto auto 0;
-    z-index: 3;
-    padding: 0.75rem;
-    background: var(--paper);
-    transform: translateY(-120%);
-}
-
-.skip-link:focus {
-    transform: none;
-}
-
-.toolbar {
-    position: relative;
-    z-index: 2;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.25rem 1rem;
-    min-height: 3.5rem;
-    padding: 0.35rem clamp(0.65rem, 2.5vw, 2.25rem);
-    border-bottom: 1px solid var(--line);
-    background: var(--paper);
-}
-
-.file-name {
-    margin-inline-end: auto;
-    padding-block: 0.4rem;
-    font-size: clamp(1rem, 2vw, 1.15rem);
-    font-weight: 650;
-    letter-spacing: -0.055em;
-    text-decoration: none;
-}
-
-.toolbar-nav,
-.view-tools,
-.paging {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.2rem;
-    min-width: 0;
-}
-
-.toolbar-nav {
-    gap: 0.2rem 0.55rem;
-}
-
-.control {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.4rem;
-    min-height: 2.45rem;
-    padding: 0.35rem 0.65rem;
-    border: 1px solid transparent;
-    border-radius: 0.4rem;
-    color: var(--ink);
-    background: transparent;
-    font-size: 0.85rem;
-    line-height: 1.35;
-    text-decoration: none;
-    cursor: pointer;
-}
-
-#svg-link[hidden] + #download-svg {
-    display: none;
-}
-
-.control:hover,
-.menu[open] > summary,
-.control[aria-pressed="true"] {
-    background: var(--active);
-}
-
-.menu > summary {
-    list-style: none;
-}
-
-.menu > summary::-webkit-details-marker {
-    display: none;
-}
-
-.menu > summary::after {
-    width: 0.37rem;
-    height: 0.37rem;
-    margin: -0.18rem 0 0 0.2rem;
-    border-right: 1.5px solid currentColor;
-    border-bottom: 1.5px solid currentColor;
-    transform: rotate(45deg);
-    content: "";
-}
-
-.menu[open] > summary::after {
-    margin-top: 0.18rem;
-    transform: rotate(225deg);
-}
-
-.page-label {
-    max-inline-size: 32ch;
-    overflow-wrap: anywhere;
-    font-weight: 600;
-}
-
-.menu-panel {
-    position: absolute;
-    inset-block-start: calc(100% + 0.22rem);
-    inset-inline-end: clamp(0.5rem, 2.5vw, 2.25rem);
-    width: min(30rem, calc(100% - 1rem));
-    max-height: min(60vh, 32rem);
-    max-height: min(60dvh, 32rem);
-    overflow: auto;
-    padding: 0.45rem;
-    border: 1px solid var(--line);
-    border-radius: 0.65rem;
-    background: var(--paper);
-    box-shadow: 0 0.65rem 2rem rgb(41 34 25 / 14%);
-}
-
-.menu-list {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-}
-
-.menu-item {
-    display: block;
-    padding: 0.65rem 0.75rem;
-    border-radius: 0.35rem;
-    font-size: 0.9rem;
-    overflow-wrap: anywhere;
-    text-decoration: none;
-}
-
-.menu-item:hover,
-.menu-item[aria-current] {
-    background: var(--active);
-}
-
-.menu-item[aria-current] {
-    font-weight: 650;
-}
-
-.hidden-list {
-    border-top: 1px solid var(--line);
-}
-
-.hidden-list > summary {
-    padding: 0.65rem 0.75rem;
-    cursor: pointer;
-}
-
-.paging {
-    border-inline-start: 1px solid var(--line);
-    padding-inline-start: 0.35rem;
-}
-
-.paging .control {
-    width: 2.45rem;
-    padding: 0;
-    font-size: 1.1rem;
-}
-
-.control[aria-disabled="true"] {
-    color: var(--muted);
-    opacity: 55%;
-    pointer-events: none;
-}
-
-.view-tools {
-    border-inline-start: 1px solid var(--line);
-    padding-inline-start: 0.45rem;
-}
-
-.canvas-port {
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    background: var(--canvas-background, var(--paper));
-}
-
-.canvas {
-    position: relative;
-    width: min(100%, var(--art-width));
-    aspect-ratio: var(--art-ratio);
-    margin-inline: auto;
-    isolation: isolate;
-}
-
-.canvas-port[data-native="true"] .canvas {
-    width: var(--art-width);
-}
-
-.art-node {
-    position: absolute;
-    display: block;
-    color: inherit;
-    text-decoration: none;
-}
-
-.art-node:focus-visible {
-    z-index: 1;
-    outline: 3px solid #174ed3;
-    outline-offset: -3px;
-}
-
-.art-image,
-.art-object {
-    display: block;
-    width: 100%;
-    height: 100%;
-    max-width: none;
-    border: 0;
-}
-
-.art-image {
-    object-fit: fill;
-}
-
-.art-node[href] > .art-object {
-    pointer-events: none;
-}
-
-.empty-state,
-.status,
-.transcript {
-    max-width: 60rem;
-    margin-inline: auto;
-    padding: 1.1rem clamp(1rem, 4vw, 2.5rem);
-}
-
-#download-status:empty {
-    display: none;
-}
-
-.empty-state {
-    padding-block: clamp(3rem, 15vh, 8rem);
-    text-align: center;
-}
-
-.transcript {
-    font-size: 0.94rem;
-}
-
-.transcript > summary {
-    width: fit-content;
-    padding: 0.25rem;
-    font-weight: 600;
-    cursor: pointer;
-}
-
-.transcript-copy {
-    margin-block-start: 1rem;
-    line-height: 1.75;
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
-}
-
-@media (max-width: 48rem) {
-    .toolbar {
-        gap: 0 0.4rem;
-    }
-
-    .toolbar-nav {
-        flex: 1 1 auto;
-        justify-content: flex-end;
-        gap: 0 0.2rem;
-    }
-
-    .control {
-        padding-inline: 0.42rem;
-    }
-
-    .page-label {
-        max-inline-size: 18ch;
-    }
-}
-
-@media (max-width: 36rem) {
-    .toolbar {
-        padding-inline: 0.55rem;
-    }
-
-    .file-name {
-        flex-basis: 100%;
-        padding-block: 0.22rem 0;
-        font-size: 0.95rem;
-    }
-
-    .toolbar-nav {
-        justify-content: flex-start;
-    }
-
-    .page-label {
-        max-inline-size: 13ch;
-    }
-
-    .paging .control {
-        width: 1.9rem;
-    }
-
-    .view-tools {
-        padding-inline-start: 0.15rem;
-    }
-}
-        </style>
-        <noscript>
-            <style>
-#status {
-    display: none;
-}
-            </style>
-        </noscript>
-        <script src="./js/viewer.js" defer></script>
-        <script src="./js/download.js" defer></script>
-    </head>
-    <body>
-        <a id="skip-link" class="skip-link" href="#artwork">작품으로 건너뛰기</a>
-        <header id="viewer-header" class="toolbar">
-            <a id="cover-link" class="file-name" href="./">상세페이지 분석</a>
-            <nav id="viewer-navigation" class="toolbar-nav" aria-label="작품 탐색" hidden>
-                <details id="page-menu" class="menu">
-                    <summary class="control">
-                        <span class="sr-only">페이지 선택 · </span>
-                        <span id="page-label" class="page-label"></span>
-                    </summary>
-                    <div class="menu-panel">
-                        <ol id="page-list" class="menu-list"></ol>
-                    </div>
-                </details>
-                <details id="frame-menu" class="menu">
-                    <summary class="control">레이어</summary>
-                    <div class="menu-panel">
-                        <a id="overview-link" class="menu-item" href="./">페이지 전체 보기</a>
-                        <ul id="frame-list" class="menu-list"></ul>
-                        <details id="hidden-layers" class="hidden-list" hidden>
-                            <summary>원본에서 숨긴 레이어</summary>
-                            <ul id="hidden-list" class="menu-list"></ul>
-                        </details>
-                    </div>
-                </details>
-                <div id="page-navigation" class="paging" role="group" aria-label="페이지 이동">
-                    <a
-                        id="previous-page"
-                        class="control"
-                        aria-label="이전 페이지"
-                        title="이전 페이지 ([)"
-                    >←</a>
-                    <a
-                        id="next-page"
-                        class="control"
-                        aria-label="다음 페이지"
-                        title="다음 페이지 (])"
-                    >→</a>
-                </div>
-                <div id="view-tools" class="view-tools" role="group" aria-label="작품 보기">
-                    <button
-                        id="zoom-toggle"
-                        class="control"
-                        type="button"
-                        aria-pressed="false"
-                        title="원본 픽셀 크기로 보기"
-                    >원본 크기</button>
-                    <a
-                        id="svg-link"
-                        class="control"
-                        target="_blank"
-                        rel="noopener"
-                        hidden
-                    >SVG 열기<span class="sr-only"> (새 탭)</span></a>
-                    <button
-                        id="download-svg"
-                        class="control"
-                        type="button"
-                        title="이미지를 포함한 SVG 파일 저장"
-                    >SVG 저장</button>
-                </div>
-            </nav>
-        </header>
-        <main id="artwork" tabindex="-1">
-            <h1 id="artwork-title" class="sr-only">상세페이지 분석</h1>
-            <p id="status" class="status" role="status">작품을 불러오는 중입니다.</p>
-            <div id="canvas-port" class="canvas-port" hidden>
-                <div id="canvas" class="canvas"></div>
-            </div>
-            <p id="empty-state" class="empty-state" hidden></p>
-            <details id="transcript" class="transcript" hidden>
-                <summary>레이어 텍스트 읽기</summary>
-                <div id="transcript-copy" class="transcript-copy"></div>
-            </details>
-            <p id="download-status" class="status" role="status"></p>
-            <noscript>
-                <p class="status">
-                    <a href="./art/2144-2.svg">표지 SVG 열기</a>
-                    · 전체 페이지 탐색에는 JavaScript가 필요합니다.
-                </p>
-            </noscript>
-        </main>
-    </body>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf6ef">
+  <title>A Scent That Stays. · 헤트라스 디자인 스터디</title>
+  <meta name="description" content="향이 머무는 페이지의 기록. 새로 정리한 프로젝트 북과 Figma 원본 아카이브를 선택해 보세요.">
+  <meta property="og:title" content="A Scent That Stays. · 헤트라스 디자인 스터디">
+  <meta property="og:description" content="향이 머무는 페이지의 기록. 새로 정리한 프로젝트 북과 Figma 원본 아카이브를 선택해 보세요.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://first.sangse.rhee.life/art/media/9fb7ca5eabc93d4d05017335efcbbb429bc42f9c03061fbef5287dfddf4f1ea8.jpg">
+  <link rel="canonical" href="https://first.sangse.rhee.life/">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="stylesheet" href="./css/fonts.css">
+  <link rel="stylesheet" href="./css/project.css">
+  <script src="./js/project.js" defer></script>
+</head>
+<body data-page="entrance">
+  <a class="skip-link" href="#versions">버전 선택으로 건너뛰기</a>
+  <header class="site-header">
+    <a class="brand" href="./index.html" aria-label="헤트라스 디자인 스터디 홈">
+      <span class="brand-mark" lang="en">hetras.</span><span class="brand-context">상세페이지 디자인 스터디</span>
+    </a>
+    <nav class="header-links" aria-label="원본 링크">
+      <a href="https://www.figma.com/design/01BomXur70DtiulVWCT0mE/?node-id=2128-23" target="_blank" rel="noopener">Figma 원본<span class="sr-only"> (새 탭)</span></a>
+      <a href="./detail.html">최종 상세페이지</a>
+    </nav>
+  </header>
+  <main class="home-main" id="main">
+    <div class="home-copy">
+      <h1 class="home-title" lang="en">A Scent<br>That Stays.</h1>
+      <p class="home-intro">향을 고르는 이유부터, 선물하는 순간까지.<br>헤트라스 상세페이지를 만든 과정과 결과를 만납니다.</p>
+      <nav class="version-list" id="versions" aria-label="두 가지 버전 선택">
+        <a class="version-link" href="./project.html">
+          <span class="version-name">프로젝트 북 <span class="version-badge">새 버전</span></span>
+          <span class="version-description">제품 분석, 무드보드, 레퍼런스와 최종 상세페이지.</span>
+          <span class="chevron" aria-hidden="true"></span>
+        </a>
+        <a class="version-link" href="./archive.html">
+          <span class="version-name">원본 아카이브 <span class="version-badge">기존 버전</span></span>
+          <span class="version-description">Figma 보드 전체와 작업 시안. 원본 열람 및 SVG 저장.</span>
+          <span class="chevron" aria-hidden="true"></span>
+        </a>
+      </nav>
+      <a class="quiet-link" href="./detail.html">최종 상세페이지 바로 보기</a>
+    </div>
+    <figure class="home-visual">
+      <img src="./art/media/9fb7ca5eabc93d4d05017335efcbbb429bc42f9c03061fbef5287dfddf4f1ea8.jpg" width="810" height="915" alt="망고와 꽃, 크림빛 천 위에 사선으로 놓인 헤트라스 망고씨드버터 핸드크림" fetchpriority="high">
+      <figcaption><span>Mango Seed Butter</span><span>Perfume Hand Cream · 50 mL</span></figcaption>
+    </figure>
+  </main>
+  <footer class="site-footer">
+  <p>HETRAS 상세페이지 디자인 스터디 · 2026</p>
+  <nav aria-label="프로젝트 링크">
+    <a href="./index.html">버전 선택</a>
+    <a href="https://www.figma.com/design/01BomXur70DtiulVWCT0mE/?node-id=2128-23" target="_blank" rel="noopener">Figma 원본<span class="sr-only"> (새 탭)</span></a>
+    <a href="https://github.com/hslcrb/hifive-himedia-sangse" target="_blank" rel="noopener">GitHub<span class="sr-only"> (새 탭)</span></a>
+  </nav>
+</footer>
+</body>
 </html>

@@ -1,17 +1,45 @@
-# 상세페이지 분석
+# Hetras · A Scent That Stays.
 
-헤트라스 망고씨드버터 퍼퓸 핸드크림 상세페이지 디자인을 피그마 파일의 페이지 순서대로 볼 수 있습니다. 첫 화면은 1920 × 1080 표지 **A Scent That Stays.** 입니다.
+헤트라스 망고씨드버터 퍼퓸 핸드크림 상세페이지 디자인 스터디입니다. 첫 화면에서 **프로젝트 북**과 **원본 아카이브**를 선택할 수 있습니다.
 
-[웹에서 보기](https://first.sangse.rhee.life/) · [피그마 원본](https://www.figma.com/design/01BomXur70DtiulVWCT0mE/?node-id=2128-27)
+[사이트 열기](https://first.sangse.rhee.life/) · [프로젝트 북](https://first.sangse.rhee.life/project.html) · [최종 상세페이지](https://first.sangse.rhee.life/detail.html) · [Figma 원본](https://www.figma.com/design/01BomXur70DtiulVWCT0mE/?node-id=2128-23)
 
-상단의 페이지 이름을 누르면 리서치, 무드보드, 와이어프레임, 최종 디자인과 아카이브를 열 수 있습니다. 전체 보기에서 작품을 선택하면 개별 레이어로 이동합니다. **SVG 저장**을 누르면 그 작품의 사진까지 내장한 파일을 내려받습니다.
+## 두 가지 읽는 방식
 
-원본에 표시되는 최상위 레이어 69개는 피그마의 SVG 내보내기를 사용했습니다. 디자인 페이지에서 숨긴 레이어 5개는 레이어 메뉴에서 따로 열 수 있습니다. 그중 무향 카드의 유리 굴절 효과는 정적 SVG에서 다르게 보일 수 있습니다.
+| 화면 | 경로 | 내용 |
+|---|---|---|
+| 버전 선택 | `public/index.html` | 두 버전의 이름과 설명, 최종 상세페이지 바로가기 |
+| 프로젝트 북 | `public/project.html` | 제품 분석, 세 가지 무드보드, 다섯 브랜드의 레퍼런스, 최종안 연결 |
+| 최종 상세페이지 | `public/detail.html` | Figma 숫자 **3** 아래 `3203:594`를 실제 HTML 텍스트와 원본 이미지로 구현 |
+| 원본 아카이브 | `public/archive.html` | 기존 Figma 전체 보드 탐색, 시안 비교, 원본 크기 및 SVG 저장 |
 
-[개발기 · 표지부터 마지막 보드까지 옮긴 과정과 전체 레이어 순서](docs/devlog/2026-11-24-figma-to-cloudflare.md)
+프로젝트 북은 **크림 아틀리에**를 선택안으로 보여주고, 향의 식물도감과 일상의 작은 선물은 탭으로 비교합니다. 제품 분석은 향 선택·사용감·선물 구성의 세 질문으로 정리했습니다. 수업 프롬프트, 복제 보드와 중간 시안은 원본 아카이브에서 열 수 있습니다.
+
+최종 상세페이지는 표지 → 무화과 향 → 사용법 → 향 도감 → 크기 → 선물 → 상품정보 순서입니다. 향 도감은 열두 향과 무향을 모두 포함합니다. 긴 전성분은 향별로 펼쳐 읽습니다. 전체 페이지를 하나의 SVG나 스크린샷으로 넣지 않았습니다.
+
+## 원본과 자산
+
+- 최종 Figma 프레임: [`3203:594`](https://www.figma.com/design/01BomXur70DtiulVWCT0mE/?node-id=3203-594). 위의 숫자 3은 `3203:1213`입니다.
+- 기존 SVG 74개, 미리보기 69개, 원본 미디어 213개와 `catalog.json`은 그대로 보존합니다.
+- 기존 `/#page-*`, `/#layer-*` 링크는 해시와 검색 파라미터를 보존해 아카이브로 연결합니다.
+- 디자인의 제목, 향 이름·노트, 제품 정보, 전성분은 선택·검색 가능한 HTML입니다.
+- Instrument Serif, Noto Serif KR, Pretendard Variable을 자체 호스팅합니다. 출처·OFL·글자 범위는 [`public/fonts/README.md`](public/fonts/README.md)에 기록했습니다.
+- 이미지 원본·Figma 대응·SHA-256은 [프로젝트 자산](docs/curated-assets.json)과 [최종 상세 자산](docs/detail-assets.json)에 기록했습니다.
+- 외부 브랜드 이미지는 레퍼런스로 표시하며 실제 헤트라스 제품 사진과 구별합니다.
 
 ## 실행과 배포
 
-저장소 루트에서 `python -m http.server --directory public 8000`을 실행한 뒤 `http://localhost:8000`을 엽니다.
+빌드 도구나 설치 과정이 없는 정적 HTML·CSS·JavaScript 사이트입니다.
 
-Cloudflare Pages가 GitHub의 `main` 브랜치를 구독하고 `public` 디렉터리를 직접 배포합니다. 마크업은 [림스플렉스 익스텐디드](https://github.com/hslcrb/limsflex-exs) 예제에서 참조하는 림스플렉스 규약을 따릅니다.
+```sh
+python -m http.server --directory public 8000
+```
+
+`http://localhost:8000`에서 실행합니다. Cloudflare Pages가 `main` 브랜치의 `public` 디렉터리를 직접 배포합니다. GitHub Actions는 사용하지 않습니다.
+
+프로젝트 북 본문과 최종 상세페이지는 JavaScript 없이도 읽을 수 있습니다. JavaScript가 꺼지면 세 무드보드를 모두 표시하며, 상품정보와 전성분 펼치기는 HTML 기본 동작을 사용합니다. 기존 원본 아카이브의 페이지 탐색에는 JavaScript가 필요합니다.
+
+## 개발 기록
+
+- [프로젝트 북 · 최종 3번 시안의 선별과 HTML 구현](docs/devlog/2026-11-24-curated-project-book.md)
+- [원본 아카이브 · Figma 전체 페이지의 순서와 내보내기](docs/devlog/2026-11-24-figma-to-cloudflare.md)

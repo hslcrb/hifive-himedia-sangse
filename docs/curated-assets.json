@@ -1,0 +1,152 @@
+[
+  {
+    "variable": "imgA1",
+    "node": "2392:10",
+    "path": "art/media/995a51a7fe0b9643f5d3f61d860144f324426b76be55bbd6222af337220e2c30.png",
+    "width": 800,
+    "height": 890,
+    "bytes": 847215,
+    "sha256": "995a51a7fe0b9643f5d3f61d860144f324426b76be55bbd6222af337220e2c30",
+    "downloaded_path": "art/curated/mood-a-1.png"
+  },
+  {
+    "variable": "imgA2",
+    "node": "2392:10",
+    "path": "art/media/3b119be5f75d9b4be1d0b61e1fe0d4a4851f22dfdccaf78808f6a3ead68db48b.png",
+    "width": 793,
+    "height": 1000,
+    "bytes": 604010,
+    "sha256": "3b119be5f75d9b4be1d0b61e1fe0d4a4851f22dfdccaf78808f6a3ead68db48b",
+    "downloaded_path": "art/curated/mood-a-2.png"
+  },
+  {
+    "variable": "imgA3",
+    "node": "2392:10",
+    "path": "art/media/4685ade0be611868be0c7dec1b0cc02d9872a5054fb23a2fe9dc8e69d4975765.png",
+    "width": 793,
+    "height": 967,
+    "bytes": 1359712,
+    "sha256": "4685ade0be611868be0c7dec1b0cc02d9872a5054fb23a2fe9dc8e69d4975765",
+    "downloaded_path": "art/curated/mood-a-3.png"
+  },
+  {
+    "variable": "imgA4",
+    "node": "2392:10",
+    "path": "art/media/c576109ad0b1f8d9a7ed4e02b65bd8495727181a34b18a50e7daa1aaacdc16c1.png",
+    "width": 740,
+    "height": 590,
+    "bytes": 191062,
+    "sha256": "c576109ad0b1f8d9a7ed4e02b65bd8495727181a34b18a50e7daa1aaacdc16c1",
+    "downloaded_path": "art/curated/mood-a-4.png"
+  },
+  {
+    "variable": "imgB1",
+    "node": "2392:66",
+    "path": "art/media/63c42ccc81d58cfe66b28650af0ff8e80c03cf16c50b65d03e2b4fcc8f32ba6b.png",
+    "width": 744,
+    "height": 464,
+    "bytes": 416111,
+    "sha256": "63c42ccc81d58cfe66b28650af0ff8e80c03cf16c50b65d03e2b4fcc8f32ba6b",
+    "downloaded_path": "art/curated/mood-b-1.png"
+  },
+  {
+    "variable": "imgB2",
+    "node": "2392:66",
+    "path": "art/media/1ce3a0e917a0abaf0211a24a5ac397ed97ed0739fe1171993cafa43fee68856d.png",
+    "width": 800,
+    "height": 700,
+    "bytes": 257327,
+    "sha256": "1ce3a0e917a0abaf0211a24a5ac397ed97ed0739fe1171993cafa43fee68856d",
+    "downloaded_path": "art/curated/mood-b-2.png"
+  },
+  {
+    "variable": "imgB3",
+    "node": "2392:66",
+    "path": "art/media/0d61cf9e9cab31a2b0bb8c0933ce69e0ac95ba9813bd41eaad6da91bc8107477.png",
+    "width": 1000,
+    "height": 693,
+    "bytes": 592778,
+    "sha256": "0d61cf9e9cab31a2b0bb8c0933ce69e0ac95ba9813bd41eaad6da91bc8107477",
+    "downloaded_path": "art/curated/mood-b-3.png"
+  },
+  {
+    "variable": "imgB4",
+    "node": "2392:66",
+    "path": "art/media/e6ff96a110e949968405ecf02e72be7cf6b2103e0682482e0970467290856b1d.jpg",
+    "width": 3751,
+    "height": 4250,
+    "bytes": 1263513,
+    "sha256": "e6ff96a110e949968405ecf02e72be7cf6b2103e0682482e0970467290856b1d",
+    "downloaded_path": "art/curated/mood-b-4.png"
+  },
+  {
+    "variable": "imgC1",
+    "node": "2392:122",
+    "path": "art/media/1cf271917ee5135db8d0e74c626e283568cf36c4d17ae5e26d632147458c7486.jpg",
+    "width": 3024,
+    "height": 3024,
+    "bytes": 1319218,
+    "sha256": "1cf271917ee5135db8d0e74c626e283568cf36c4d17ae5e26d632147458c7486",
+    "downloaded_path": "art/curated/mood-c-1.png"
+  },
+  {
+    "variable": "imgC2",
+    "node": "2392:122",
+    "path": "art/media/ef9b7fcbb94be16821c400d1e804045856c26e2ac784fa0091e705fe3015e862.jpg",
+    "width": 1000,
+    "height": 1000,
+    "bytes": 36175,
+    "sha256": "ef9b7fcbb94be16821c400d1e804045856c26e2ac784fa0091e705fe3015e862",
+    "downloaded_path": "art/curated/mood-c-2.png"
+  },
+  {
+    "variable": "imgC3",
+    "node": "2392:122",
+    "path": "art/media/1338736c0faabc4ae24ca17cab5ecca067961038a656a149a5515dd718663685.png",
+    "width": 675,
+    "height": 675,
+    "bytes": 536453,
+    "sha256": "1338736c0faabc4ae24ca17cab5ecca067961038a656a149a5515dd718663685",
+    "downloaded_path": "art/curated/mood-c-3.png"
+  },
+  {
+    "variable": "imgC4",
+    "node": "2392:122",
+    "path": "art/media/af4400561123c6005c47651c134f76300397e401c8da41de63c52049e75f4a6c.png",
+    "width": 793,
+    "height": 435,
+    "bytes": 295262,
+    "sha256": "af4400561123c6005c47651c134f76300397e401c8da41de63c52049e75f4a6c",
+    "downloaded_path": "art/curated/mood-c-4.png"
+  },
+  {
+    "variable": "imgDuftDetail1Png",
+    "node": "2321:1466",
+    "path": "art/media/ea5e83e527e1da7c5777d8acf6ec994c4dedc36f6b8a51c76107c2c024143285.png",
+    "width": 1000,
+    "height": 6713,
+    "bytes": 8150401,
+    "sha256": "ea5e83e527e1da7c5777d8acf6ec994c4dedc36f6b8a51c76107c2c024143285",
+    "downloaded_path": "art/curated/reference-duft-1.png"
+  },
+  {
+    "variable": "img1",
+    "node": "2321:442",
+    "path": "art/media/6ac155cfd0ee5f5fb97b6d0f28ebcfb7e44f34adca87bd75ae7e77bc11d1da0d.png",
+    "width": 1917,
+    "height": 2370,
+    "bytes": 1631175,
+    "sha256": "6ac155cfd0ee5f5fb97b6d0f28ebcfb7e44f34adca87bd75ae7e77bc11d1da0d",
+    "downloaded_path": "art/curated/reference-tamburins-1.png"
+  },
+  {
+    "variable": "img3",
+    "node": "2321:635",
+    "path": "art/media/0f53b5d1641e186044015fda6cd84109a52199ac25c9398e667517948ee93b1b.png",
+    "width": 1000,
+    "height": 5326,
+    "bytes": 1834411,
+    "sha256": "0f53b5d1641e186044015fda6cd84109a52199ac25c9398e667517948ee93b1b",
+    "downloaded_path": "art/curated/reference-deeperence-1.png"
+  }
+]
