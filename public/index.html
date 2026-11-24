@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="ko">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="description" content="헤트라스 망고씨드버터 핸드크림 상세페이지의 표지, 리서치, 무드보드, 와이어프레임과 디자인.">
+        <title>상세페이지 분석</title>
+        <link rel="stylesheet" href="./css/default.css">
+        <style>
+:root {
+    color-scheme: light;
+    --ink: #2d2924;
+    --muted: #655e54;
+    --paper: #fffcf7;
+    --line: #d9d1c5;
+    --active: #ebe3d7;
+}
+
+body {
+    font-family: system-ui, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    color: var(--ink);
+    background: var(--paper);
+}
+
+a {
+    color: inherit;
+}
+
+.skip-link {
+    position: absolute;
+    inset: 0 auto auto 0;
+    z-index: 3;
+    padding: 0.75rem;
+    background: var(--paper);
+    transform: translateY(-120%);
+}
+
+.skip-link:focus {
+    transform: none;
+}
+
+.toolbar {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 1rem;
+    min-height: 3.5rem;
+    padding: 0.35rem clamp(0.65rem, 2.5vw, 2.25rem);
+    border-bottom: 1px solid var(--line);
+    background: var(--paper);
+}
+
+.file-name {
+    margin-inline-end: auto;
+    padding-block: 0.4rem;
+    font-size: clamp(1rem, 2vw, 1.15rem);
+    font-weight: 650;
+    letter-spacing: -0.055em;
+    text-decoration: none;
+}
+
+.toolbar-nav,
+.view-tools,
+.paging {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.2rem;
+    min-width: 0;
+}
+
+.toolbar-nav {
+    gap: 0.2rem 0.55rem;
+}
+
+.control {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    min-height: 2.45rem;
+    padding: 0.35rem 0.65rem;
+    border: 1px solid transparent;
+    border-radius: 0.4rem;
+    color: var(--ink);
+    background: transparent;
+    font-size: 0.85rem;
+    line-height: 1.35;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+#svg-link[hidden] + #download-svg {
+    display: none;
+}
+
+.control:hover,
+.menu[open] > summary,
+.control[aria-pressed="true"] {
+    background: var(--active);
+}
+
+.menu > summary {
+    list-style: none;
+}
+
+.menu > summary::-webkit-details-marker {
+    display: none;
+}
+
+.menu > summary::after {
+    width: 0.37rem;
+    height: 0.37rem;
+    margin: -0.18rem 0 0 0.2rem;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: rotate(45deg);
+    content: "";
+}
+
+.menu[open] > summary::after {
+    margin-top: 0.18rem;
+    transform: rotate(225deg);
+}
+
+.page-label {
+    max-inline-size: 32ch;
+    overflow-wrap: anywhere;
+    font-weight: 600;
+}
+
+.menu-panel {
+    position: absolute;
+    inset-block-start: calc(100% + 0.22rem);
+    inset-inline-end: clamp(0.5rem, 2.5vw, 2.25rem);
+    width: min(30rem, calc(100% - 1rem));
+    max-height: min(60vh, 32rem);
+    max-height: min(60dvh, 32rem);
+    overflow: auto;
+    padding: 0.45rem;
+    border: 1px solid var(--line);
+    border-radius: 0.65rem;
+    background: var(--paper);
+    box-shadow: 0 0.65rem 2rem rgb(41 34 25 / 14%);
+}
+
+.menu-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.menu-item {
+    display: block;
+    padding: 0.65rem 0.75rem;
+    border-radius: 0.35rem;
+    font-size: 0.9rem;
+    overflow-wrap: anywhere;
+    text-decoration: none;
+}
+
+.menu-item:hover,
+.menu-item[aria-current] {
+    background: var(--active);
+}
+
+.menu-item[aria-current] {
+    font-weight: 650;
+}
+
+.hidden-list {
+    border-top: 1px solid var(--line);
+}
+
+.hidden-list > summary {
+    padding: 0.65rem 0.75rem;
+    cursor: pointer;
+}
+
+.paging {
+    border-inline-start: 1px solid var(--line);
+    padding-inline-start: 0.35rem;
+}
+
+.paging .control {
+    width: 2.45rem;
+    padding: 0;
+    font-size: 1.1rem;
+}
+
+.control[aria-disabled="true"] {
+    color: var(--muted);
+    opacity: 55%;
+    pointer-events: none;
+}
+
+.view-tools {
+    border-inline-start: 1px solid var(--line);
+    padding-inline-start: 0.45rem;
+}
+
+.canvas-port {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    background: var(--canvas-background, var(--paper));
+}
+
+.canvas {
+    position: relative;
+    width: min(100%, var(--art-width));
+    aspect-ratio: var(--art-ratio);
+    margin-inline: auto;
+    isolation: isolate;
+}
+
+.canvas-port[data-native="true"] .canvas {
+    width: var(--art-width);
+}
+
+.art-node {
+    position: absolute;
+    display: block;
+    color: inherit;
+    text-decoration: none;
+}
+
+.art-node:focus-visible {
+    z-index: 1;
+    outline: 3px solid #174ed3;
+    outline-offset: -3px;
+}
+
+.art-image,
+.art-object {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    border: 0;
+}
+
+.art-image {
+    object-fit: fill;
+}
+
+.art-node[href] > .art-object {
+    pointer-events: none;
+}
+
+.empty-state,
+.status,
+.transcript {
+    max-width: 60rem;
+    margin-inline: auto;
+    padding: 1.1rem clamp(1rem, 4vw, 2.5rem);
+}
+
+#download-status:empty {
+    display: none;
+}
+
+.empty-state {
+    padding-block: clamp(3rem, 15vh, 8rem);
+    text-align: center;
+}
+
+.transcript {
+    font-size: 0.94rem;
+}
+
+.transcript > summary {
+    width: fit-content;
+    padding: 0.25rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.transcript-copy {
+    margin-block-start: 1rem;
+    line-height: 1.75;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 48rem) {
+    .toolbar {
+        gap: 0 0.4rem;
+    }
+
+    .toolbar-nav {
+        flex: 1 1 auto;
+        justify-content: flex-end;
+        gap: 0 0.2rem;
+    }
+
+    .control {
+        padding-inline: 0.42rem;
+    }
+
+    .page-label {
+        max-inline-size: 18ch;
+    }
+}
+
+@media (max-width: 36rem) {
+    .toolbar {
+        padding-inline: 0.55rem;
+    }
+
+    .file-name {
+        flex-basis: 100%;
+        padding-block: 0.22rem 0;
+        font-size: 0.95rem;
+    }
+
+    .toolbar-nav {
+        justify-content: flex-start;
+    }
+
+    .page-label {
+        max-inline-size: 13ch;
+    }
+
+    .paging .control {
+        width: 1.9rem;
+    }
+
+    .view-tools {
+        padding-inline-start: 0.15rem;
+    }
+}
+        </style>
+        <noscript>
+            <style>
+#status {
+    display: none;
+}
+            </style>
+        </noscript>
+        <script src="./js/viewer.js" defer></script>
+        <script src="./js/download.js" defer></script>
+    </head>
+    <body>
+        <a id="skip-link" class="skip-link" href="#artwork">작품으로 건너뛰기</a>
+        <header id="viewer-header" class="toolbar">
+            <a id="cover-link" class="file-name" href="./">상세페이지 분석</a>
+            <nav id="viewer-navigation" class="toolbar-nav" aria-label="작품 탐색" hidden>
+                <details id="page-menu" class="menu">
+                    <summary class="control">
+                        <span class="sr-only">페이지 선택 · </span>
+                        <span id="page-label" class="page-label"></span>
+                    </summary>
+                    <div class="menu-panel">
+                        <ol id="page-list" class="menu-list"></ol>
+                    </div>
+                </details>
+                <details id="frame-menu" class="menu">
+                    <summary class="control">레이어</summary>
+                    <div class="menu-panel">
+                        <a id="overview-link" class="menu-item" href="./">페이지 전체 보기</a>
+                        <ul id="frame-list" class="menu-list"></ul>
+                        <details id="hidden-layers" class="hidden-list" hidden>
+                            <summary>원본에서 숨긴 레이어</summary>
+                            <ul id="hidden-list" class="menu-list"></ul>
+                        </details>
+                    </div>
+                </details>
+                <div id="page-navigation" class="paging" role="group" aria-label="페이지 이동">
+                    <a
+                        id="previous-page"
+                        class="control"
+                        aria-label="이전 페이지"
+                        title="이전 페이지 ([)"
+                    >←</a>
+                    <a
+                        id="next-page"
+                        class="control"
+                        aria-label="다음 페이지"
+                        title="다음 페이지 (])"
+                    >→</a>
+                </div>
+                <div id="view-tools" class="view-tools" role="group" aria-label="작품 보기">
+                    <button
+                        id="zoom-toggle"
+                        class="control"
+                        type="button"
+                        aria-pressed="false"
+                        title="원본 픽셀 크기로 보기"
+                    >원본 크기</button>
+                    <a
+                        id="svg-link"
+                        class="control"
+                        target="_blank"
+                        rel="noopener"
+                        hidden
+                    >SVG 열기<span class="sr-only"> (새 탭)</span></a>
+                    <button
+                        id="download-svg"
+                        class="control"
+                        type="button"
+                        title="이미지를 포함한 SVG 파일 저장"
+                    >SVG 저장</button>
+                </div>
+            </nav>
+        </header>
+        <main id="artwork" tabindex="-1">
+            <h1 id="artwork-title" class="sr-only">상세페이지 분석</h1>
+            <p id="status" class="status" role="status">작품을 불러오는 중입니다.</p>
+            <div id="canvas-port" class="canvas-port" hidden>
+                <div id="canvas" class="canvas"></div>
+            </div>
+            <p id="empty-state" class="empty-state" hidden></p>
+            <details id="transcript" class="transcript" hidden>
+                <summary>레이어 텍스트 읽기</summary>
+                <div id="transcript-copy" class="transcript-copy"></div>
+            </details>
+            <p id="download-status" class="status" role="status"></p>
+            <noscript>
+                <p class="status">
+                    <a href="./art/2144-2.svg">표지 SVG 열기</a>
+                    · 전체 페이지 탐색에는 JavaScript가 필요합니다.
+                </p>
+            </noscript>
+        </main>
+    </body>
+</html>
