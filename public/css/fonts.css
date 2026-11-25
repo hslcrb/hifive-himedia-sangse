@@ -125,3 +125,24 @@
   src: url("../fonts/noto-serif-kr-500-editorial.woff2") format("woff2");
   unicode-range: U+AC11, U+ACE7, U+AE41, U+AE5D, U+AFC9, U+AFE8, U+B0A9, U+B358, U+B6F0, U+B837, U+B985, U+B9E8, U+BD81, U+C2F8, U+C9D9, U+CE5C, U+D587, U+D648, U+D649, U+D769;
 }
+
+/* Figma's Inter text and Korean fallback, limited to the product notice. */
+@font-face {
+  font-family: 'Notice Inter';
+  src: url('../fonts/notice-inter-latin.woff2') format('woff2');
+  font-weight: 400 600;
+  font-display: swap;
+  unicode-range: U+0020-007E;
+}
+@font-face {
+  font-family: 'Notice Noto Sans KR';
+  src: url('../fonts/notice-noto-kr-400.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Notice Noto Sans KR';
+  src: url('../fonts/notice-noto-kr-600.woff2') format('woff2');
+  font-weight: 600;
+  font-display: swap;
+}

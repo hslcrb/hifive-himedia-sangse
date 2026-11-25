@@ -997,6 +997,27 @@
         54857,
         55145
       ]
+    },
+    {
+      "file": "notice-inter-latin.woff2",
+      "bytes": 17916,
+      "sha256": "e925855b429fe219454b65bafb120ba49028f11b1ef3a20cbbfd41aad4d64dfd",
+      "source": "https://github.com/google/fonts/blob/main/ofl/inter/Inter%5Bopsz%2Cwght%5D.ttf",
+      "retrieved": "2026-11-25"
+    },
+    {
+      "file": "notice-noto-kr-400.woff2",
+      "bytes": 21992,
+      "sha256": "4256e7c7abaa9456e940523d0f74c7682b2e64a97ac2ce4a21838d9acba5082a",
+      "source": "https://github.com/notofonts/noto-cjk/blob/main/Sans/OTC/NotoSansCJK-Regular.ttc",
+      "retrieved": "2026-11-25"
+    },
+    {
+      "file": "notice-noto-kr-600.woff2",
+      "bytes": 9188,
+      "sha256": "9d4c9ccf74c8113682c7c0931235387ce7310428e5cc1094f3aed2ef1add0c7c",
+      "source": "https://github.com/notofonts/noto-cjk/blob/main/Sans/OTC/NotoSansCJK-Bold.ttc",
+      "retrieved": "2026-11-25"
     }
   ],
   "verification": {
