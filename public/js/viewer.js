@@ -254,6 +254,9 @@ function render(moveFocus = false) {
     }
     currentPage = page;
     currentNode = node;
+    byId("presentation-link").href = node?.presentationSlide
+        ? "./presentation.html#slide-" + node.presentationSlide
+        : "./presentation.html";
     const heading = node ? page.name + " · " + node.name : page.name;
     const artworkHeading = document.querySelector("#artwork > h1");
     artworkHeading.id = (node ? nodeFragment(node) : pageFragment(page)).slice(1);

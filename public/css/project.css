@@ -52,7 +52,8 @@ button, summary { cursor: pointer; }
 .chevron { position: absolute; top: 50%; right: .7rem; width: .7rem; height: .7rem; border-top: 1px solid currentColor; border-right: 1px solid currentColor; transform: translateY(-50%) rotate(45deg); transition: right .2s; }
 .version-link:hover .chevron { right: .3rem; }
 .version-link:hover .version-name { color: var(--brown); }
-.quiet-link { display: inline-flex; align-items: center; min-height: 44px; font-size: .83rem; color: var(--muted); margin-top: .9rem; }
+.home-shortcuts { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.25rem; margin-top: 1.2rem; }
+.quiet-link { display: inline-flex; align-items: center; min-height: 44px; font-size: .83rem; color: var(--muted); }
 .home-visual { position: relative; min-height: 580px; background: var(--linen); overflow: hidden; align-self: stretch; }
 .home-visual img { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; }
 .home-visual figcaption { position: absolute; z-index: 1; left: 2rem; right: 2rem; bottom: 1.5rem; color: var(--white); font-size: .8rem; display: flex; gap: 1rem; justify-content: space-between; text-shadow: 0 1px 5px #0008; }
@@ -187,7 +188,7 @@ button, summary { cursor: pointer; }
  .home-visual { min-height: 0; height: 280px; order: 3; }
  .home-visual img { object-position: 50% 50%; }
  .home-visual figcaption { left: 1rem; right: 1rem; bottom: 1rem; font-size: .7rem; }
- .home-copy > .quiet-link { order: 2; margin-top: -.8rem; }
+ .home-shortcuts { order: 2; margin-top: -.5rem; }
  .version-name { font-size: 1.35rem; }
  .version-description { font-size: .8rem; }
  .site-footer { flex-direction: column; gap: .2rem; }
