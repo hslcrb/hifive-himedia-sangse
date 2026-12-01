@@ -1,0 +1,9 @@
+# Final detail is the single public entry. Keep previously shared routes working.
+/detail / 301
+/detail.html / 301
+/project / 302
+/project.html / 302
+/archive / 302
+/archive.html / 302
+/presentation / 302
+/presentation.html / 302
