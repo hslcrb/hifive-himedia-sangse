@@ -81,23 +81,35 @@ On 12-01, following instructor feedback and the user request recorded in the his
 ### ko
 #### 기록과 검증의 경계
 12-02 3개 커밋의 실제 변화는 script.md의 추가와 수정이다. C20과 C22의 tree는 동일하며, 메시지에 두 사이트 재설계가 적혀 있어도 해당 커밋에서 제품 UI가 다시 바뀌었다고 해석하지 않는다. 원본 조사 기준 main 4b328abd728b908f929ac222d278a63036595beb까지 접근 가능한 커밋 22개, 부모 관계 21개, 파일 추가 453건, 수정 31건, 삭제 0건을 확인했다. 조사 시점 태그·PR·이슈·release의 확인 가능한 기록은 없었다. 삭제된 외부 기록, Figma 실시간 상태 및 과거 실제 브라우저 화면을 이번 조사로 전부 재현한 것은 아니다.
+후속 원본 검사에서 C21은 script.md 제목 끝 공백을 추가했고 C22는 그 공백을 제거했다. 내용상 새로운 UI 구현이 아니라 되돌린 문서 공백 변경이다. C17의 리디렉션은 기존 보조 경로를 루트로 안내하는 명시적 규칙이며 실제 운영 응답 확인과 구별한다.
+
 ### en
 #### Boundaries of records and verification
 The 3 commits on 12-02 add and modify script.md. C20 and C22 have identical trees; their messages mention two redesigns, but the actual commits do not establish a new UI change. Up to original main 4b328abd728b908f929ac222d278a63036595beb, the accessible history contains 22 commits, 21 parent edges, 453 file additions, 31 modifications and 0 deletions. No accessible tags, PRs, issues or releases were found at the investigation snapshot. Deleted external records, live Figma state and every historical browser view were not reproduced.
+A subsequent source review found that C21 added a trailing space to the script.md heading and C22 removed it. This is a reverted document whitespace change, not a new UI implementation. The C17 redirects are explicit rules directing auxiliary routes to the root; their presence is distinct from verifying live responses.
+
 ### ja
 #### 記録と検証の境界
 12-02の3コミットはscript.mdの追加と修正である。C20とC22のtreeは同じで、メッセージが二サイトの再設計に言及しても新しいUI変更とは解釈しない。原本main 4b328abd728b908f929ac222d278a63036595bebまで、閲覧可能な22コミット、21の親関係、453件の追加、31件の修正、削除0件を確認した。調査時点で確認可能なタグ、PR、Issue、Releaseはなかった。削除された外部記録、Figmaの現時点の状態、すべての過去画面を再現したわけではない。
+後続の原本調査ではC21がscript.mdの見出し末尾に空白を追加し、C22がその空白を削除した。新しいUI実装ではなく、元に戻された文書の空白変更である。C17のリダイレクトは補助経路をルートへ案内する明示的な規則であり、実際の公開応答の確認とは区別する。
+
 
 ## S09 | C02,C04,C06,C16,C17,D01,D02,D04
 ### ko
 #### 배운 점과 다음 검증
 원본을 보존하는 기술, 정보 구조를 편집하는 디자인, 비판에 응답하는 개선을 한 역사에서 연결할 수 있다. 이 해석은 코드와 기록에 기반한 분석이지 개인의 모든 기여를 단독 구현으로 판정하는 말이 아니다. 사용자 결정, AI 보조, 외부 디자인·브랜드 자산의 권리는 분리한다. 다음 검증 과제는 실제 공개 페이지의 모바일·키보드·보조기기 경험, 최신 자산의 권리와 성능, 문서 빌드와 배포를 구별한 검증이다. 현재 최종 상세 루트를 유지하면서 통합 개발기 자체를 독립 Markdown 원천과 자동 생성 문서로 관리한다.
+2026-12-04 후속 검사에서 시각·서체 경로 419개, 고유 blob 418개 중 SVG 5개의 원본 해시 일치와 실제 렌더를 확인했다. 나머지 413개 고유 자산의 실물 검증은 미완료다. Git checkout, 깨끗한 compiler 설치, 브라우저 HTTP 접근은 실행환경에서 차단되었다. 폰트 라이선스 문서의 존재와 실제 글리프 및 외부 권리 검증은 구별한다. 운영 배포는 실시하지 않았다.
+
 ### en
 #### Lessons and next verification
 This history connects preservation, editorial information design and improvement in response to criticism. That is an evidence-based interpretation, not a claim that every contribution was implemented individually. User decisions, AI assistance and external design/brand asset rights must remain distinct. Next checks include the live site's mobile, keyboard and assistive-technology experience, current asset rights and performance, and separate documentation build and deployment verification. Maintain the final product entry while managing this history as a single Markdown source and generated documentation.
+On 2026-12-04, the recovery review identified 419 visual and font paths and 418 unique blobs; 5 SVG originals matched their Git hashes and rendered successfully. Physical verification of the remaining 413 unique assets is incomplete. Git checkout, clean compiler installation and browser HTTP access were blocked by the execution environment. Font license documentation is distinct from verification of glyphs and external rights. No production deployment was performed.
+
 ### ja
 #### 学びと次の検証
 この歴史は原本の保存、情報構造の編集、批評に応じる改善を結び付ける。根拠に基づく分析であり、全貢献を一人で実装したという主張ではない。ユーザーの判断、AIの支援、外部デザイン・ブランド資産の権利を区別する。今後は公開画面のモバイル、キーボード、支援技術での体験、資産の権利と性能、文書ビルドと公開の別個の検証が必要である。最終詳細ページの入口を維持しながら、この記録を単一のMarkdownと自動生成文書として管理する。
+2026-12-04の復旧調査で視覚・フォント資産419経路、固有blob 418個を確認し、そのうちSVG 5個は原本のGitハッシュ一致と実際の描画を確認した。残る固有資産413個の実物検証は未完了である。Git checkout、クリーンなcompilerの導入、ブラウザHTTPアクセスは実行環境で遮断された。フォントのライセンス文書と実際のグリフ・外部権利の検証は区別する。運用公開は実施していない。
+
 
 ## Evidence
 - C01 https://github.com/hslcrb/hifive-himedia-sangse/commit/e16688442a0a402280d0b9247616138855fbe44a
