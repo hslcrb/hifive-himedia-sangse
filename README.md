@@ -44,3 +44,5 @@ python -m http.server --directory public 8000
 ~~~
 
 Markdown 변경은 다음 빌드 때 `docs/history-site/.generated/history.tsx`와 `public/development-history/`의 한국어·영어·일본어 정적 페이지에 자동 반영된다. 생성물을 직접 편집하거나 Git에 중복 등록하지 않는다. 빌드에서 원본 CSS 토큰을 읽고 기존 서체 경로를 재사용한다. 정적 렌더에는 React 런타임 대신 TypeScript의 JSX factory를 사용한다. 개발기 페이지는 기존 상세 루트의 제품 탐색 동선에 강제로 삽입하지 않는다. 기존 Cloudflare Pages 운영 설정은 변경하지 않았으므로 향후 문서까지 배포하려면 별도 승인 후 해당 빌드 명령과 TypeScript 준비 환경을 연결하고 실제 배포를 검증해야 한다.
+
+- [파일럿 회고 및 잔여 완결 검증](docs/devlog/2026-12-04-integrated-history-retrospective.md): 부분 검증의 한계, 원인, R01~R04 수용 기준. 구현 및 병합과 100% 검증을 구분한다.
