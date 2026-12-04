@@ -1,0 +1,30 @@
+/* Source tokens are prepended at build time from public/css/detail.css. */
+* { box-sizing: border-box; }
+html { scroll-padding-top: 1.5rem; }
+body { margin: 0; background: var(--detail-cream, #faf6ef); color: var(--detail-ink, #312823); font-family: var(--detail-sans, sans-serif); line-height: 1.75; }
+html[lang="ja"] body { font-family: "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif; }
+a { color: inherit; text-underline-offset: .22em; overflow-wrap: anywhere; }
+a:focus-visible { outline: 2px solid #88613f; outline-offset: 4px; }
+.skip:not(:focus) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.skip:focus { display: block; padding: .7rem 1rem; background: white; }
+header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem clamp(1rem, 5vw, 4rem); border-bottom: 1px solid #dad5cc; }
+.wordmark { font: 2.25rem/1 var(--detail-serif, Georgia, serif); }
+header nav, .evidence { display: flex; flex-wrap: wrap; gap: .5rem; }
+header nav a, .evidence a { display: inline-block; padding: .3rem .65rem; border: 1px solid #b9aa9c; border-radius: .15rem; font-size: .85rem; text-decoration: none; }
+header nav a[aria-current="page"] { background: var(--detail-ink); color: var(--detail-cream); }
+main { max-width: 860px; margin: auto; padding: clamp(1.25rem, 5vw, 3rem); }
+.intro { padding: clamp(2rem, 7vw, 5rem) 0 2rem; border-bottom: 1px solid #c9c0b5; }
+.eyebrow { font-size: .8rem; letter-spacing: .14em; color: var(--detail-muted); }
+h1 { font: 400 clamp(2rem, 5vw, 4.2rem)/1.25 var(--detail-korean-serif, Georgia, serif); overflow-wrap: anywhere; margin: .7rem 0 1.25rem; }
+html[lang="en"] h1 { font-family: var(--detail-serif, Georgia, serif); }
+html[lang="ja"] h1 { font-family: "Yu Mincho", serif; }
+h2 { font-size: clamp(1.2rem, 3vw, 1.65rem); font-weight: 550; line-height: 1.4; }
+.contents { background: var(--detail-sage, #f7f8f2); padding: 1rem 1.5rem; margin: 2rem 0; border: 1px solid #dad5cc; }
+.contents h2 { margin-top: 0; }
+.contents ol { padding-inline-start: 1.5rem; }
+section { border-bottom: 1px solid #dad5cc; padding: 1.7rem 0; }
+section p { overflow-wrap: anywhere; }
+.evidence { list-style: none; padding: 0; margin: 1rem 0 0; }
+footer { text-align: center; padding: 2rem 1rem; font-size: .85rem; color: var(--detail-muted); }
+@media(max-width: 400px) { header { flex-wrap: wrap; } .contents { padding: .8rem; } }
+@media(prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; } }
