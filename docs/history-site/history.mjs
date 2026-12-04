@@ -50,10 +50,10 @@ export function parseHistory(source) {
     for (const id of s.refs) assert(evidence.has(id), "Unknown evidence " + id);
     const numbers = t => [...t.matchAll(/[0-9]+(?:\.[0-9]+)?/g)].map(m => m[0]).sort().join(",");
     const reference = numbers(s.text.ko.paragraphs.join(" "));
-    // A numeric mismatch is a mandatory editorial review, rather than guessing a translation.
-    // Date/ID representation differs across languages; keep the raw lists in the audit.
+    // Match numeric tokens as well as shared immutable evidence IDs.
     s.numericTokens = Object.fromEntries(languages.map(l => [l, numbers(s.text[l].paragraphs.join(" "))]));
     s.numericReviewRequired = languages.some(l => s.numericTokens[l] !== reference);
+    assert(!s.numericReviewRequired, "Numeric parity mismatch in " + s.id);
   }
   for (const id of evidence.keys()) assert(sections.some(s => s.refs.includes(id)), "Unused evidence " + id);
   return { sections, evidence };
