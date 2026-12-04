@@ -6,10 +6,10 @@
 2026-11-24 최초 Git 기록은 README 1개 파일이었다. 이후 원본 Figma의 Cover, Research, Moodboard, Wireframe, Design, Export, Assets, Archive, Page 1, 브랜드 상세 분석을 웹에 옮겼다. C02에서 360개 파일을 추가했다. catalog.json은 10개 페이지의 ID, 계층, 좌표와 텍스트를 연결한다. 원본의 실제 캔버스 순서와 레이어 순서를 구별한 것은 기록 보존과 탐색 UX를 동시에 고려한 결정이다. 이 작업은 공식 브랜드 사이트가 아닌 디자인 스터디다.
 ### en
 #### Origin — preserving design as a readable artifact
-The first Git record on 2026-11-24 contained only 1 README file. The next revision brought 10 Figma pages, from Cover and Research to the archived brand analysis, to the web; C02 added 360 files. catalog.json connects page IDs, hierarchy, geometry and text. Distinguishing canvas reading order from layer order supports both archival fidelity and navigation. This is a design study, not an official brand website.
+The first Git record on 2026-11-24 contained only 1 README file. The next revision brought 10 Figma pages — Cover, Research, Moodboard, Wireframe, Design, Export, Assets, Archive, Page 1, and brand analysis — to the web; C02 added 360 files. catalog.json connects page IDs, hierarchy, geometry and text. Distinguishing canvas reading order from layer order supports both archival fidelity and navigation. This is a design study, not an official brand website.
 ### ja
 #### 出発点 — デザインを保存し、読める形にする
-2026-11-24の最初のGit記録はREADME 1ファイルだった。次の版ではCover、Researchからアーカイブのブランド分析まで、Figmaの10ページをWebに移し、C02で360ファイルを追加した。catalog.jsonはページID、階層、座標、テキストを結び付ける。画面上の読む順序とレイヤー順序を区別し、保存の忠実性と閲覧性を両立する。公式ブランドサイトではなく、デザイン研究である。
+2026-11-24の最初のGit記録はREADME 1ファイルだった。次の版ではCover、Research、Moodboard、Wireframe、Design、Export、Assets、Archive、Page 1、ブランド分析のFigmaの10ページをWebに移し、C02で360ファイルを追加した。catalog.jsonはページID、階層、座標、テキストを結び付ける。画面上の読む順序とレイヤー順序を区別し、保存の忠実性と閲覧性を両立する。公式ブランドサイトではなく、デザイン研究である。
 
 ## S02 | C02,C03,D01,K01,K02
 ### ko
