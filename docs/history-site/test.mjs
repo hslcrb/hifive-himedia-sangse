@@ -25,8 +25,8 @@ test("reject missing translation, unknown evidence, duplicate language or eviden
 test("reject raw markup and unsafe links; escape content through literal JSX expressions", () => {
   assert.throws(() => parseHistory(fixture.replace("English 1", "<script>alert(1)</script>")));
   assert.throws(() => parseHistory(fixture.replace("https://github.com/", "https://example.com/")));
-  const tsx = generateTSX(parseHistory(fixture.replace("English 1", 'Text & "quotes" {not code}')));
-  assert.ok(tsx.includes('{"Text & \\"quotes\\" {not code}"}'));
+  const tsx = generateTSX(parseHistory(fixture.replace("English 1", 'Text 1 & "quotes" {not code}')));
+  assert.ok(tsx.includes('{"Text 1 & \\"quotes\\" {not code}"}'));
 });
 test("source change regenerates TSX without hand-written translations in component", () => {
   const first = generateTSX(parseHistory(fixture));
