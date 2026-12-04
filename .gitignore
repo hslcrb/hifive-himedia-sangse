@@ -1,0 +1,5 @@
+node_modules/
+docs/history-site/.generated/
+public/development-history/
+public/development-history.previous/
+public/.history-build-*/
