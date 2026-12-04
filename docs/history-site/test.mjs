@@ -30,10 +30,10 @@ test("reject raw markup and unsafe links; escape content through literal JSX exp
 });
 test("source change regenerates TSX without hand-written translations in component", () => {
   const first = generateTSX(parseHistory(fixture));
-  const second = generateTSX(parseHistory(fixture.replace("English 1", "English 2")));
+  const second = generateTSX(parseHistory(fixture.replace("English 1", "Updated English 1")));
   assert.notEqual(first, second);
-  assert.ok(second.includes("English 2") && second.includes("한국어 1") && second.includes("日本語 1"));
-  assert.ok(parseHistory(fixture.replace("English 1", "English 2")).sections[0].numericReviewRequired);
+  assert.ok(second.includes("Updated English 1") && second.includes("한국어 1") && second.includes("日本語 1"));
+  assert.throws(() => parseHistory(fixture.replace("English 1", "English 2")), /Numeric parity mismatch/);
 });
 test("actual Markdown has every original commit evidence, all languages, and generated routes", () => {
   const doc = parseHistory(readFileSync(new URL("../devlog/integrated-history.md", import.meta.url), "utf8"));
