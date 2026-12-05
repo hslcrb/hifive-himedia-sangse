@@ -1,4 +1,4 @@
-# Recovery re-verification — 2026-12-04
+# Recovery re-verification · 2026-12-04
 
 Target: exact recovery PR #3 head 8281ac82db0ee3b579af148999eba3d4711131c0; original cutoff 4b328abd728b908f929ac222d278a63036595beb. This supplements rather than replaces the previous recovery log. Issue #2 is not closed.
 

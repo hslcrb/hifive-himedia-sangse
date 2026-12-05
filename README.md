@@ -33,8 +33,9 @@
 
 - [한영일 Markdown 단일 원천](docs/devlog/integrated-history.md): 원본 22개 커밋과 관련 근거를 연결한 통합 기록.
 - [빌드 및 개발기 작업 기록](docs/devlog/2026-12-04-integrated-history-build.md): 생성 구조, 검증 범위와 한계.
+- 복구·재검증·증거 개발기는 명령 출력과 기술 증거의 일관성을 유지하고 번역 중복을 피하기 위해 영어 단일 언어로 관리한다. 공개용 통합 개발기 본문은 한영일을 유지한다.
 
-Node.js 22 및 TypeScript 5.8.3 CLI가 설치된 환경에서 다음을 실행한다.
+Node.js 22 환경에서 반드시 `npm ci`를 먼저 실행한다(아래 `--ignore-scripts` 옵션 사용 가능). 프로젝트에 고정된 devDependency TypeScript 5.8.3을 설치해야 하며, 빌드는 전역 `tsc`가 아닌 `node_modules/typescript/bin/tsc`를 Node.js로 실행하고 정확한 버전을 검사한다.
 
 ~~~sh
 npm ci --ignore-scripts
@@ -43,6 +44,6 @@ npm run build
 python -m http.server --directory public 8000
 ~~~
 
-Markdown 변경은 다음 빌드 때 `docs/history-site/.generated/history.tsx`와 `public/development-history/`의 한국어·영어·일본어 정적 페이지에 자동 반영된다. 생성물을 직접 편집하거나 Git에 중복 등록하지 않는다. 빌드에서 원본 CSS 토큰을 읽고 기존 서체 경로를 재사용한다. 정적 렌더에는 React 런타임 대신 TypeScript의 JSX factory를 사용한다. 개발기 페이지는 기존 상세 루트의 제품 탐색 동선에 강제로 삽입하지 않는다. 기존 Cloudflare Pages 운영 설정은 변경하지 않았으므로 향후 문서까지 배포하려면 별도 승인 후 해당 빌드 명령과 TypeScript 준비 환경을 연결하고 실제 배포를 검증해야 한다.
+Markdown 변경은 다음 빌드 때 `docs/history-site/.generated/history.tsx`와 `public/development-history/`의 한국어·영어·일본어 정적 페이지에 자동 반영된다. 생성물을 직접 편집하거나 Git에 중복 등록하지 않는다. 빌드에서 원본 CSS 토큰을 읽고 기존 서체 경로를 재사용한다. 정적 렌더에는 React 런타임 대신 TypeScript의 JSX factory를 사용한다. 개발기 페이지는 기존 상세 루트의 제품 탐색 동선에 강제로 삽입하지 않는다. 기존 Cloudflare Pages 운영 설정은 변경하지 않았다. 향후 문서까지 배포하려면 별도 승인 후 저장소 루트에서 `npm ci --ignore-scripts`(devDependencies 포함) → `npm run build` 순서로 실행하고 `public`을 배포 대상으로 지정한 뒤 실제 배포를 검증해야 한다.
 
 - [파일럿 회고 및 잔여 완결 검증](docs/devlog/2026-12-04-integrated-history-retrospective.md): 부분 검증의 한계, 원인, R01~R04 수용 기준. 구현 및 병합과 100% 검증을 구분한다.

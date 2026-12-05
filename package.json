@@ -1,12 +1,1 @@
-{
-  "name": "hetras-design-study",
-  "private": true,
-  "version": "1.0.0",
-  "scripts": {
-    "build": "node docs/history-site/build.mjs",
-    "test": "node --test docs/history-site/test.mjs"
-  },
-  "devDependencies": {
-    "typescript": "5.8.3"
-  }
-}
+{"name":"hetras-design-study","private":true,"version":"1.0.0","scripts":{"build":"node docs/history-site/build.mjs","test":"node --test docs/history-site/test.mjs"},"devDependencies":{"typescript":"5.8.3"}}

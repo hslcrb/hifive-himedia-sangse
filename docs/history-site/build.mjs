@@ -11,6 +11,10 @@ const root = resolve(dir, "../..");
 const source = readFileSync(join(root, "docs/devlog/integrated-history.md"), "utf8");
 const doc = parseHistory(source);
 const tsx = generateTSX(doc);
+const assertNoEmDash = (value, label) => {
+  if (/\u2014|&mdash;|&#(?:0*8212|x0*2014);/i.test(value)) throw Error("Forbidden U+2014 in " + label);
+};
+assertNoEmDash(tsx, "generated TSX");
 const out = join(root, "public/development-history");
 const generated = join(dir, ".generated");
 const marker = ".history-generated";
@@ -37,6 +41,7 @@ try {
     const destination = l === "ko" ? stage : join(stage, l);
     mkdirSync(destination, { recursive: true });
     const html = "<!doctype html>\n" + pages[l].html + "\n";
+    assertNoEmDash(html, "generated HTML " + l);
     if (!html.includes('<html lang="' + l + '">') || doc.sections.some(s => !html.includes('id="' + s.id + '"'))) throw Error("Incomplete rendered page " + l);
     writeFileSync(join(destination, "index.html"), html);
   }

@@ -4,6 +4,7 @@ export const languages = ["ko", "en", "ja"];
 const assert = (value, message) => { if (!value) throw new Error(message); };
 const evidenceURL = /^https:\/\/github\.com\/hslcrb\/hifive-himedia-sangse\/(?:commit\/[a-f0-9]{40}|blob\/[a-f0-9]{40}\/[A-Za-z0-9._/-]+)$/;
 export function parseHistory(source) {
+  assert(!/\u2014/.test(source), "Forbidden U+2014 in history source");
   const lines = source.replace(/\r\n/g, "\n").split("\n");
   assert(/^# \S/.test(lines.shift() || ""), "Missing document title");
   const sections = [], evidence = new Map();

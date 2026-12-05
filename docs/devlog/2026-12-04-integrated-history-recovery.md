@@ -1,4 +1,4 @@
-# Recovery verification — 2026-12-04
+# Recovery verification · 2026-12-04
 
 Original cutoff 4b328abd728b908f929ac222d278a63036595beb; base dec28d1ee3a759ab13c0b6ae7282a8cb169f4e74. Issue #2 remains open.
 

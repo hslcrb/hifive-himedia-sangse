@@ -43,3 +43,11 @@ test("actual Markdown has every original commit evidence, all languages, and gen
   const tsx = generateTSX(doc);
   for (const lang of languages) assert.ok(tsx.includes('lang={"' + lang + '"}'));
 });
+
+test("history source and generated TSX must contain no U+2014", () => {
+  const source = readFileSync(new URL("../devlog/integrated-history.md", import.meta.url), "utf8");
+  assert.doesNotMatch(source, /\u2014/);
+  const tsx = generateTSX(parseHistory(source));
+  assert.doesNotMatch(tsx, /\u2014|&mdash;|&#(?:0*8212|x0*2014);/i);
+  assert.throws(() => parseHistory(fixture.replace("Title", "Title \u2014 detail")), /Forbidden U\+2014/);
+});
